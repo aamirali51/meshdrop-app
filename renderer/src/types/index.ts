@@ -2,7 +2,6 @@ export type NavRoute =
   | '/dashboard'
   | '/devices'
   | '/sync'
-  | '/party'
   | '/shared-folders'
   | '/transfers'
   | '/activity'

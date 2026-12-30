@@ -16,7 +16,6 @@ import {
   Link2,
   ShieldCheck,
   FolderOpen,
-  Film,
   CheckCircle2,
   Clock,
   Sparkles,
@@ -39,7 +38,6 @@ import { StatTile } from '@/ui/primitives/StatTile'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/ui/primitives/Tooltip'
 import { ContextMenu } from '@/components/ContextMenu'
 import { ConfirmDialog } from '@/components/Modal'
-import { WatchPartyModal } from '@/components/WatchPartyModal'
 import { FirstRunGuide } from '@/components/FirstRunGuide'
 import { ErrorBoundary } from '@/components/ErrorBoundary'
 import type { TransferRecord, TransferStatus } from '@/types'
@@ -107,7 +105,7 @@ export function Transfers() {
     sendFileToDevice,
   } = useTransfers()
   const { devices, identity } = useDevices()
-  const { pendingShares, toggleDropCodeModal, openWatchParty, claimFileWithCode } = useShares()
+  const { pendingShares, toggleDropCodeModal, claimFileWithCode } = useShares()
   const { toast } = useToast()
   const shouldReduceMotion = useReducedMotion()
   const { firstRun, dismissFirstRun } = useFirstRun(
@@ -196,10 +194,6 @@ export function Transfers() {
     }
   }
 
-  const isVideoFile = (name?: string) => {
-    return /\.(mp4|mkv|webm|avi|mov|m4v|ts|m2ts|mts|flv|wmv)$/i.test(name || '')
-  }
-
   // Hero selection: most urgent non-terminal transfer, prioritized.
   const heroTransfer: TransferRecord | null = (() => {
     const prio: Record<string, number> = {
@@ -219,7 +213,6 @@ export function Transfers() {
   const heroPeerDevice = heroTransfer ? devices.find((d) => (d.publicKey || d.id) === heroTransfer.peerId) : null
 
   const actionButtons = (t: TransferRecord) => {
-    const isVideo = isVideoFile(t.filename)
     if (t.status === 'pending_approval') {
       return (
         <div className="flex items-center gap-1.5">
@@ -268,25 +261,6 @@ export function Transfers() {
     if (t.status === 'active') {
       return (
         <div className="flex items-center gap-1.5">
-          {isVideo && (
-            <Button
-              size="sm"
-              variant="outline"
-              className="h-7 px-2.5 text-[11px] font-bold border-primary/25 bg-primary/5 text-primary hover:bg-primary/10"
-              title="Stream video playback now"
-              onClick={() => {
-                openWatchParty({
-                  transferId: t.id,
-                  filePath: t.filePath || t.destPath,
-                  roomTitle: t.filename,
-                  roomCode: t.claimCode,
-                  isHost: t.direction === 'send',
-                })
-              }}
-            >
-              <Film className="mr-1 h-3 w-3" /> Stream
-            </Button>
-          )}
           <Button size="sm" variant="outline" className="h-7 px-2.5 text-[11px] font-bold" onClick={() => pauseTransfer(t.id)}>
             <Pause className="mr-1 h-3 w-3" /> Pause
           </Button>
@@ -351,25 +325,6 @@ export function Transfers() {
       const localPath = t.destPath || t.filePath
       return (
         <div className="flex items-center gap-1.5">
-          {isVideo && (
-            <Button
-              size="sm"
-              variant="outline"
-              className="h-7 px-2.5 text-[11px] font-bold border-primary/25 bg-primary/5 text-primary hover:bg-primary/10"
-              title="Watch video"
-              onClick={() => {
-                openWatchParty({
-                  transferId: t.id,
-                  filePath: localPath,
-                  roomTitle: t.filename,
-                  roomCode: t.claimCode,
-                  isHost: t.direction === 'send',
-                })
-              }}
-            >
-              <Film className="mr-1 h-3 w-3" /> Watch
-            </Button>
-          )}
           {isWeb ? (
             t.direction === 'receive' ? (
               <a

@@ -7,7 +7,7 @@ import { SESSION_EXPIRED_MESSAGE, locationBaseUrl, readSessionToken } from '@/li
 //
 // Electron asks the OS (native dialog → real absolute path). A plain browser
 // cannot, and uploading a file costs a full transfer into host staging before
-// the feature even starts — absurd for party media, where a 4K feature runs to
+// the feature even starts — absurd for large media files, where a 4K feature runs to
 // tens of GB. The host already runs on some machine and can read its own
 // filesystem, so this modal walks THAT filesystem and returns an absolute path
 // the engine opens directly, exactly like the Electron dialog:
@@ -15,8 +15,7 @@ import { SESSION_EXPIRED_MESSAGE, locationBaseUrl, readSessionToken } from '@/li
 //   GET /fs/list?path=&files=1&ext= → subdirectories FIRST, then matching files
 //                                     with their sizes
 // Nothing is copied and no size limit applies — the engine seeds the file in
-// place. (The engine always reads party media from the host's disk; an upload
-// is only ever a way to put it there.)
+// place.
 
 interface DriveInfo {
   id: string
@@ -82,7 +81,7 @@ interface HostFilePickerProps {
   description?: string
 }
 
-/** Extensions offered by the party media / subtitle pickers. */
+/** Extensions offered by the media / subtitle pickers. */
 export const VIDEO_EXTENSIONS = ['mp4', 'mkv', 'webm', 'mov', 'm4v', 'avi', 'ts', 'm2ts', 'mpg', 'mpeg', 'wmv', 'flv', 'ogv']
 export const SUBTITLE_EXTENSIONS = ['srt', 'vtt', 'ass', 'ssa', 'sub']
 

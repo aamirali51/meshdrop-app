@@ -12,7 +12,6 @@ import { History } from '@/pages/History'
 import { Diagnostics } from '@/pages/Diagnostics'
 import { Guide } from '@/pages/Guide'
 import { Settings } from '@/pages/Settings'
-import { WatchParty } from '@/pages/WatchParty'
 import { SharedFolders } from '@/pages/SharedFolders'
 import { Tunnels } from '@/pages/Tunnels'
 import { About } from '@/pages/About'
@@ -31,7 +30,6 @@ import { TransferApprovalDialog } from '@/components/TransferApprovalDialog'
 import { SyncInviteModal } from '@/components/SyncInviteModal'
 import { DropPreviewModal } from '@/components/DropPreviewModal'
 import { WhatsNewModal } from '@/components/WhatsNewModal'
-import { WatchPartyModal } from '@/components/WatchPartyModal'
 import { useApp } from '@/hooks/useAppState'
 import { useDevices } from '@/hooks/useDevices'
 import { useTransfers } from '@/hooks/useTransfers'
@@ -44,7 +42,6 @@ const pages: Record<string, React.FC> = {
   '/dashboard': Dashboard,
   '/devices': Devices,
   '/sync': Sync,
-  '/party': WatchParty,
   '/shared-folders': SharedFolders,
   '/tunnels': Tunnels,
   '/transfers': Transfers,
@@ -73,7 +70,7 @@ function PageHeader({ route }: { route: string }) {
 export function MainLayout() {
   const { currentRoute } = useNavigation()
   const { isQRCodeModalOpen, toggleQRCodeModal } = useDevices()
-  const { openShareWith, watchParty, closeWatchParty } = useShares()
+  const { openShareWith } = useShares()
   const { incomingPill, dismissIncomingPill, goToIncoming } = useTransfers()
   const { connectionUp } = useApp()
   const { toast } = useToast()
@@ -176,17 +173,6 @@ export function MainLayout() {
         <WhatsNewModal />
         <TransferApprovalDialog />
         <SyncInviteModal />
-        {watchParty && (
-          <WatchPartyModal
-            open={!!watchParty.open}
-            onClose={closeWatchParty}
-            transferId={watchParty.transferId}
-            filePath={watchParty.filePath}
-            roomCode={watchParty.roomCode}
-            roomTitle={watchParty.roomTitle}
-            isHost={watchParty.isHost}
-          />
-        )}
 
         {incomingPill && (
           <div className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 flex items-center gap-2 rounded-full border border-primary/30 bg-card px-4 py-2 shadow-xl">

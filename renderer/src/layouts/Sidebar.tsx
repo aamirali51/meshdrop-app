@@ -4,7 +4,6 @@ import {
   ArrowLeftRight,
   MonitorSmartphone,
   FolderSync,
-  Tv,
   FolderKanban,
   Activity,
   GlobeLock,
@@ -37,7 +36,6 @@ const PRIMARY: NavItem[] = [
   { label: 'Transfers', route: '/transfers', icon: <ArrowLeftRight className="h-5 w-5" /> },
   { label: 'Devices', route: '/devices', icon: <MonitorSmartphone className="h-5 w-5" /> },
   { label: 'Sync', route: '/sync', icon: <FolderSync className="h-5 w-5" /> },
-  { label: 'Watch Party', route: '/party', icon: <Tv className="h-5 w-5" /> },
   { label: 'Shared Folders', route: '/shared-folders', icon: <FolderKanban className="h-5 w-5" /> },
 ]
 

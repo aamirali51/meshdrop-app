@@ -28,10 +28,8 @@ import {
   History as HistoryIcon,
   Zap,
   Radio,
-  Sparkles,
   Sun,
   Moon,
-  Tv,
   FolderOpen,
 } from 'lucide-react-native'
 import { Devices } from './src/screens/Devices'
@@ -43,13 +41,11 @@ import { Transfers } from './src/screens/Transfers'
 import { History } from './src/screens/History'
 import { Diagnostics } from './src/screens/Diagnostics'
 import { Settings } from './src/screens/Settings'
-import { WatchParty } from './src/screens/WatchParty'
 import { TransferApprovalDialog } from './src/components/TransferApprovalDialog'
 import { FloatingTransferPill } from './src/components/FloatingTransferPill'
 import { UpdateAvailableModal } from './src/components/UpdateAvailableModal'
 import { WhatsNewModal } from './src/components/WhatsNewModal'
 import { ShareTargetModal } from './src/components/ShareTargetModal'
-import { WatchPartyModal } from './src/components/WatchPartyModal'
 import { startBridge, watchNetworkChanges, on, call, probeNetwork } from './src/bridge'
 import { initStore } from './src/store'
 import { checkForUpdate, refreshVersion } from './src/updater'
@@ -68,7 +64,6 @@ type TabType =
   | 'devices'
   | 'share'
   | 'folders'
-  | 'party'
   | 'receive'
   | 'sync'
   | 'activity'
@@ -80,7 +75,6 @@ const TABS: { key: TabType; label: string; icon: React.ElementType }[] = [
   { key: 'devices', label: 'Swarm', icon: Radio },
   { key: 'share', label: 'Share', icon: Upload },
   { key: 'folders', label: 'Folders', icon: FolderOpen },
-  { key: 'party', label: 'Party', icon: Tv },
   { key: 'receive', label: 'Claim', icon: Download },
   { key: 'sync', label: 'Sync', icon: FolderSync },
   { key: 'activity', label: 'Live', icon: Activity },
@@ -92,8 +86,6 @@ function MainApp(): React.JSX.Element {
   const { theme, isDark, toggleTheme } = useTheme()
   const insets = useSafeAreaInsets()
   const [currentTab, setCurrentTab] = useState<TabType>('devices')
-  const currentTabRef = useRef<TabType>('devices')
-  useEffect(() => { currentTabRef.current = currentTab }, [currentTab])
   const [engineStatus, setEngineStatus] = useState<'starting' | 'ready' | 'error'>('starting')
   const [identity, setIdentity] = useState<any>(null)
   const [peerCount, setPeerCount] = useState(0)
@@ -105,18 +97,9 @@ function MainApp(): React.JSX.Element {
   // System Share Target State
   const [incomingShare, setIncomingShare] = useState<SharedPayload | null>(null)
   const appState = useRef<AppStateStatus>(AppState.currentState)
-  const [watchParty, setWatchParty] = useState<{
-    visible: boolean
-    roomCode?: string
-    roomTitle?: string
-    transferId?: string
-    filePath?: string
-    isHost?: boolean
-  }>({ visible: false })
-  const [isPartyActive, setIsPartyActive] = useState(false)
   const { width, height } = useWindowDimensions()
   const isLandscape = width > height
-  const hideAppChrome = (currentTab === 'party' && isPartyActive) || isLandscape
+  const hideAppChrome = isLandscape
   // Avoid re-surfacing the update prompt on every background-resume.
   const updatePrompted = useRef(false)
   // Audit fix F3b: dedupe sync-invite prompts (the engine may re-emit on reconnect)
@@ -328,19 +311,6 @@ function MainApp(): React.JSX.Element {
       appState.current = nextAppState
     })
 
-    const unsubWatch = on('watch:state:updated', (data: any) => {
-      if (!data || !(data.roomCode || data.action === 'play')) return
-      if (currentTabRef.current !== 'party') return
-      setWatchParty((prev) => ({
-        visible: true,
-        roomCode: data.roomCode || prev.roomCode || 'PARTY-MESH-P2P',
-        roomTitle: data.roomTitle || prev.roomTitle || 'Synchronized Mesh Stream',
-        transferId: data.transferId || prev.transferId,
-        filePath: data.filePath || prev.filePath,
-        isHost: false,
-      }))
-    })
-
     return () => {
       unsubEngine()
       unsubs.forEach((u) => u())
@@ -355,7 +325,6 @@ function MainApp(): React.JSX.Element {
       unsubSyncScan()
       unsubSyncUpToDate()
       unsubSyncInvite()
-      unsubWatch()
       subAppState.remove()
     }
   }, [])
@@ -381,7 +350,7 @@ function MainApp(): React.JSX.Element {
         backgroundColor={hideAppChrome ? '#000000' : theme.statusBarBg}
       />
 
-      {/* Top Sentinel HUD Header (Hidden in active party or landscape) */}
+      {/* Top Sentinel HUD Header (Hidden in landscape) */}
       {!hideAppChrome && (
         <View style={[styles.header, { backgroundColor: theme.headerBg, borderBottomColor: theme.border }]}>
           <View style={styles.brandRow}>
@@ -486,7 +455,6 @@ function MainApp(): React.JSX.Element {
         {currentTab === 'devices' && <Devices identity={identity} />}
         {currentTab === 'share' && <Share />}
         {currentTab === 'folders' && <Folders />}
-        {currentTab === 'party' && <WatchParty onActiveRoomChange={setIsPartyActive} />}
         {currentTab === 'receive' && <Receive />}
         {currentTab === 'sync' && <Sync identity={identity} />}
         {currentTab === 'activity' && <Transfers />}
@@ -516,16 +484,6 @@ function MainApp(): React.JSX.Element {
           setIncomingShare(null)
           clearInitialShare()
         }}
-      />
-
-      <WatchPartyModal
-        visible={watchParty.visible}
-        roomCode={watchParty.roomCode}
-        roomTitle={watchParty.roomTitle}
-        transferId={watchParty.transferId}
-        filePath={watchParty.filePath}
-        isHost={watchParty.isHost}
-        onClose={() => setWatchParty({ visible: false })}
       />
 
       {/* Floating Bottom Dock — horizontal scroll on narrow screens */}

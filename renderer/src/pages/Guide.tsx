@@ -6,7 +6,6 @@ import {
   Link2,
   RefreshCw,
   FolderKanban,
-  Tv,
   GlobeLock,
   ShieldCheck,
   Keyboard,
@@ -151,21 +150,6 @@ const SECTIONS: GuideSection[] = [
       },
     ],
     link: { label: 'Open Shared Folders', route: '/shared-folders' },
-  },
-  {
-    id: 'party',
-    icon: <Tv className="h-4 w-4" />,
-    title: 'Watch Party',
-    blurb: 'Watch a video together, in sync, without uploading it anywhere.',
-    steps: [
-      { title: 'Create a room', body: 'Share a video file and create a watch-party room. You get a room code.' },
-      {
-        title: 'Invite',
-        body: 'Others join by entering the room code. Play, pause and seek stay in sync for everyone.',
-      },
-      { title: 'Optional voice', body: 'A built-in voice channel lets you talk while you watch.' },
-    ],
-    link: { label: 'Open Watch Party', route: '/party' },
   },
   {
     id: 'tunnels',

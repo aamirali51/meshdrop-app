@@ -2,7 +2,7 @@ import { createContext, useContext, useState, useCallback, useEffect, type React
 import type { NavRoute } from '@/types'
 
 // Wave 1: reordered to match new Sidebar grouping (Share, Transfers, Devices,
-// Sync, Watch Party, Shared Folders | MORE: Activity, Tunnels, Diagnostics,
+// Sync, Shared Folders | MORE: Activity, Tunnels, Diagnostics, Guide,
 // Settings, About) — History is last, kept only for deep-link redirect to
 // /activity?view=history. Single source for shortcuts + validator + hints.
 const ROUTE_ORDER: NavRoute[] = [
@@ -10,7 +10,6 @@ const ROUTE_ORDER: NavRoute[] = [
   '/transfers',
   '/devices',
   '/sync',
-  '/party',
   '/shared-folders',
   '/activity',
   '/tunnels',
@@ -25,7 +24,6 @@ export const PAGE_TITLES: Record<NavRoute, string> = {
   '/dashboard': 'Share',
   '/devices': 'My Devices',
   '/sync': 'Sync Folders',
-  '/party': 'Watch Party',
   '/shared-folders': 'Shared Folders',
   '/tunnels': 'Tunnels',
   '/transfers': 'Transfers',
@@ -42,7 +40,6 @@ export const PAGE_SUBTITLES: Record<NavRoute, string> = {
   '/transfers': 'Live progress of sends and receives.',
   '/devices': 'Your paired devices on the mesh.',
   '/sync': 'Keep folders in sync across devices.',
-  '/party': 'Watch together in sync.',
   '/shared-folders': 'Files shared with you.',
   '/tunnels': 'Port tunnels over the mesh.',
   '/activity': 'Timeline of transfers and sessions.',

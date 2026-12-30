@@ -384,9 +384,9 @@ export function useTheme(): ThemeContextValue {
 // Fallback constant theme export for compatibility
 export const theme = darkTheme
 
-// Fixed immersive media palette. Full-screen players (MediaPlayer,
-// WatchPartyModal) and the file preview viewer stay dark regardless of the app
-// theme, so they must not use theme tokens (which flip between light/dark).
+// Fixed immersive media palette. Full-screen players (MediaPlayer) and the
+// file preview viewer stay dark regardless of the app theme, so they must not
+// use theme tokens (which flip between light/dark).
 // Define the dark surface values once here so every media surface matches.
 export const mediaPalette = {
   bg: '#06090E',
