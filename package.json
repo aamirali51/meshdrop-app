@@ -1,7 +1,7 @@
 {
  "name": "meshdrop",
  "productName": "MeshDrop Go",
-  "version": "1.0.69",
+  "version": "1.0.70",
  "upgrade": "pear://49x3eqdfgubimdescau51sn7to47c85zkky66mi1kxaxrqpturho",
  "description": "MeshDrop Go — zero-cloud P2P file sharing. Direct, end-to-end encrypted file transfers between your own devices. No accounts. No cloud.",
  "license": "MIT",
@@ -16,7 +16,8 @@
  "scripts": {
   "lint": "prettier --check . && lunte",
   "format": "prettier --write . && lunte --fix",
-  "test": "node ../meshdrop-core/test-sync-unit.js && node ../meshdrop-core/test.js",
+  "test": "node ../meshdrop-core/test-sync-unit.js && node ../meshdrop-core/test.js && npm run test:protocol",
+  "test:protocol": "node scripts/check-protocol-sync.mjs",
   "test:updater": "node scripts/check-updater-util.js",
   "test:portable": "node scripts/check-portable.js",
   "icons": "node scripts/generate-icons.js",
@@ -38,10 +39,10 @@
   "seed": "npx pear seed pear://49x3eqdfgubimdescau51sn7to47c85zkky66mi1kxaxrqpturho"
  },
  "dependencies": {
-  "blind-relay": "^1.6.1",
+  "blind-relay": "^1.6.3",
   "@fontsource/inter": "^5.2.5",
   "@fontsource/jetbrains-mono": "^5.2.5",
-  "@hyperswarm/secret-stream": "^6.9.1",
+  "@hyperswarm/secret-stream": "^6.9.2",
   "@meshdrop-go/core": "file:../meshdrop-core",
   "@radix-ui/react-avatar": "^1.2.6",
   "@radix-ui/react-dialog": "^1.1.23",
@@ -57,14 +58,14 @@
   "@types/qrcode": "^1.5.6",
   "class-variance-authority": "^0.7.1",
   "clsx": "^2.1.1",
-  "corestore": "^7.9.1",
-  "electron-updater": "^6.8.9",
+  "corestore": "^7.16.1",
+  "electron-updater": "^6.8.11",
   "framer-motion": "^12.42.2",
   "hls.js": "^1.7.1",
   "html5-qrcode": "^2.3.8",
   "hyperbee": "^2.27.3",
-  "hypercore": "^11.35.0",
-  "hyperswarm": "^4.17.0",
+  "hypercore": "^11.43.2",
+  "hyperswarm": "^4.17.2",
   "lucide-react": "^1.27.0",
   "mpegts.js": "^1.8.2",
   "paparam": "^1.10.0",
@@ -96,8 +97,8 @@
   "electron-forge-plugin-prune-prebuilds": "^1.0.0",
   "electron-forge-plugin-universal-prebuilds": "^1.0.0",
   "lunte": "^1.6.0",
-  "pear-electron-forge-maker-appimage": "^2.0.0",
-  "pear-electron-forge-maker-flatpak": "^0.0.4",
+  "pear-electron-forge-maker-appimage": "^2.0.1",
+  "pear-electron-forge-maker-flatpak": "^0.0.6",
   "pear-electron-forge-maker-snap": "^0.0.10",
   "pear-link": "^5.0.1",
   "postcss": "^8.5.24",
@@ -108,5 +109,9 @@
   "typescript": "^7.0.2",
   "vite": "^6.4.3",
   "wait-on": "^9.1.0"
+ },
+ "overrides": {
+  "js-yaml": "^4.3.3",
+  "semver": "^7.8.6"
  }
 }

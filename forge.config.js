@@ -9,7 +9,9 @@ let packagerConfig = {
   asar: {
     unpack: '**/{node_modules,core}/**'
   },
+  name: 'MeshDrop',
   icon: 'build/icon',
+  executableName: 'MeshDrop',
   protocols: [{ name: appName, schemes: [pkg.name] }],
   derefSymlinks: true,
   prune: true,
@@ -81,7 +83,10 @@ module.exports = {
         summary: 'Decentralized Peer-to-Peer Application Framework',
         description:
           'Decentralized peer-to-peer networking platform built with Electron and Pear Runtime.',
+        contact: 'https://github.com/aamirali51/meshdrop-app/issues',
         license: 'MIT',
+        issues: 'https://github.com/aamirali51/meshdrop-app/issues',
+        website: 'https://github.com/aamirali51/meshdrop-app',
         icon: `${packagerConfig.icon}.png`
       }
     }

@@ -104,6 +104,15 @@ export declare const METHODS: {
   readonly SITES_GET_URL: 'sites.getUrl'
   readonly SITES_LIST_PATH: 'sites.listPath'
   readonly SITES_GET_STATS: 'sites.getStats'
+  readonly TUNNEL_CREATE: 'tunnel.create'
+  readonly TUNNEL_ACCEPT: 'tunnel.accept'
+  readonly TUNNEL_REJECT: 'tunnel.reject'
+  readonly TUNNEL_CLOSE: 'tunnel.close'
+  readonly TUNNEL_LIST: 'tunnel.list'
+  readonly TUNNEL_CREATE_CODE: 'tunnel.createCode'
+  readonly TUNNEL_JOIN_CODE: 'tunnel.joinCode'
+  readonly TUNNEL_CANCEL_CODE: 'tunnel.cancelCode'
+  readonly TUNNEL_LIST_CODES: 'tunnel.listCodes'
 }
 
 export declare const EVENTS: {
@@ -170,6 +179,10 @@ export declare const EVENTS: {
   readonly SITE_VISIT_STOPPED: 'site.visit_stopped'
   readonly SITE_UPDATED: 'site.updated'
   readonly SITE_INVITE_RECEIVED: 'site.invite_received'
+  readonly TUNNEL_OFFER: 'tunnel.offer'
+  readonly TUNNEL_OPENED: 'tunnel.opened'
+  readonly TUNNEL_CLOSED: 'tunnel.closed'
+  readonly TUNNEL_ERROR: 'tunnel.error'
 }
 
 export declare function isProtocolCompatible(msg: unknown): boolean

@@ -10,10 +10,28 @@ export interface ReleaseNoteItem {
 }
 
 export const LATEST_RELEASE_NOTES: ReleaseNoteItem = {
-  version: '1.0.69',
+  version: '1.0.70',
   title: "What's New in MeshDrop Go",
-  date: 'September 2026',
+  date: 'December 2026',
   features: [
+    {
+      icon: 'shield',
+      title: 'Holepunch Stack Refresh',
+      description:
+        'Updated the P2P engine to the latest Hyperswarm, Corestore, Hypercore, BlindRelay, Protomux and Compact Encoding releases, including safer WebSocket handling in the headless host.'
+    },
+    {
+      icon: 'zap',
+      title: 'Storage Recovery & Compaction Fix',
+      description:
+        'Self-healing Corestore resets and metadata compaction now preserve every app store and refresh live references, so transfers, pairing codes, sites and tunnels survive maintenance reliably.'
+    },
+    {
+      icon: 'sparkles',
+      title: 'Improved Packaging Metadata',
+      description:
+        'Polished Flatpak, Snap and desktop metadata and protocol typings so Linux builds launch with the correct MeshDrop identity and tunnel APIs stay fully typed.'
+    },
     {
       icon: 'sparkles',
       title: 'Expanded Guide + Full-Width Layout',
