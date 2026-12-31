@@ -10,10 +10,22 @@ export interface ReleaseNoteItem {
 }
 
 export const LATEST_RELEASE_NOTES: ReleaseNoteItem = {
-  version: '1.0.70',
+  version: '1.0.71',
   title: "What's New in MeshDrop Go",
   date: 'December 2026',
   features: [
+    {
+      icon: 'shield',
+      title: 'Android Engine Boot Fix',
+      description:
+        'Fixed a native addon compatibility issue on Android where the P2P engine failed to start with ADDON_NOT_FOUND after the dependency update. The engine now loads cleanly on every Android device.'
+    },
+    {
+      icon: 'sparkles',
+      title: 'Leaner Desktop & Mobile UI',
+      description:
+        'Remote Watch Party screens were retired from the desktop and mobile apps to keep the interface focused on transfers, sync, and shared folders.'
+    },
     {
       icon: 'shield',
       title: 'Holepunch Stack Refresh',

@@ -83,10 +83,10 @@ graph TD
 
 | Platform    | Distribution Format                                    | Status      |
 | :---------- | :----------------------------------------------------- | :---------- |
-| **Windows** | NSIS Installer (`.exe`), Single-File Portable (`.exe`) | ✅ v1.0.70  |
-| **macOS**   | DMG / ZIP (`.dmg`, arm64 + x64)                        | ✅ v1.0.70  |
-| **Linux**   | AppImage (`.AppImage`, x86_64)                         | ✅ v1.0.70  |
-| **Android** | React Native APK (`.apk`)                              | ✅ v1.0.70  |
+| **Windows** | NSIS Installer (`.exe`), Single-File Portable (`.exe`) | ✅ v1.0.71  |
+| **macOS**   | DMG / ZIP (`.dmg`, arm64 + x64)                        | ✅ v1.0.71  |
+| **Linux**   | AppImage (`.AppImage`, x86_64)                         | ✅ v1.0.71  |
+| **Android** | React Native APK (`.apk`)                              | ✅ v1.0.71  |
 
 Pre-built downloads: [GitHub Releases](https://github.com/aamirali51/meshdrop-releases/releases)
 
